@@ -24,7 +24,7 @@ NCU SE6005 2026 軟體工程期末專題。老師匯入填空式學習單（Guid
 | | OpenSpec 組（本 repo） | SpecKit 組（[`software_fin-speckit`](../software_fin-speckit)） |
 |---|---|---|
 | 一張卡的流程 | proposal → design → specs（增量）→ tasks → apply → **archive** | constitution → specify＋PlantUML 圖 → clarify → plan → tasks → analyze → implement |
-| 行為規格放哪 | **按能力**累積在主規格 [`openspec/specs/`](openspec/specs/)（12 個能力，如 `activity-lifecycle`、`results-view`）；卡合入後 `openspec archive` 把增量併進主規格 | **按功能**各自一份 `specs/<編號>-<卡名>/spec.md`，不另併成總規格 |
+| 行為規格放哪 | **按能力**累積在主規格 [`openspec/specs/`](openspec/specs/)（13 個能力，如 `activity-lifecycle`、`results-view`）；卡合入後 `openspec archive` 把增量併進主規格 | **按功能**各自一份 `specs/<編號>-<卡名>/spec.md`，不另併成總規格 |
 | 卡放哪 | 進行中在 `openspec/changes/<卡名>/`，完成後移到 [`openspec/changes/archive/<日期>-<卡名>/`](openspec/changes/archive/) | `specs/<編號>-<卡名>/`，編號即順序 |
 | 決策怎麼寫 | proposal 首屏 3–5 行決策摘要、design 每條決策帶「證偽欄」（[`openspec/config.yaml`](openspec/config.yaml) 規則） | 憲章約束＋plan／research，另畫組件／類別／時序圖（Diagram First） |
 | 專屬門禁 | `make gate-openspec`：全部卡與主規格嚴格驗證 | `make gate-speckit`（憲章填妥）、`gate-diagrams`／`gate-diagrams-syntax`（每張圖有 PNG、語法正確） |
@@ -42,6 +42,7 @@ NCU SE6005 2026 軟體工程期末專題。老師匯入填空式學習單（Guid
 | 匯入 Guided Notes | 從 Google 試算表匯入（建立「_作答情況」副本）或上傳 xlsx（≤5 MB，備援）；依表頭與合併儲存格找題號、作答欄與題組 | [`guided-notes-import`](openspec/changes/archive/2026-11-12-guided-notes-import/)、[`guided-notes-sheets-sync`](openspec/changes/archive/2026-11-26-guided-notes-sheets-sync/) | [`guided-notes-import`](openspec/specs/guided-notes-import/spec.md)、[`google-account`](openspec/specs/google-account/spec.md) |
 | 題目敘述 | 讀取可選的題目欄（逐子題）；學生在搶答開始後才看到，準備階段只看得到題號 | [`question-text`](openspec/changes/archive/2026-11-26-question-text/) | [`guided-notes-import`](openspec/specs/guided-notes-import/spec.md) |
 | 寫回 Guided Notes | 結束後把每題得主答案寫進副本的填空格（題組寫在子題標籤右邊），畫面給副本連結；另可下載「<原檔名>_作答情況.xlsx」 | [`guided-notes-export`](openspec/changes/archive/2026-11-12-guided-notes-export/)、[`guided-notes-sheets-sync`](openspec/changes/archive/2026-11-26-guided-notes-sheets-sync/) | [`guided-notes-export`](openspec/specs/guided-notes-export/spec.md) |
+| 匯出結果 CSV | 結束後「下載完整結果 CSV」：每題每組一列，含題號、組別、答案、順位、是否得主、判定、本題得分、活動總分；未作答組別也留列；UTF-8 BOM、公式前綴答案以文字輸出 | [`csv-export`](openspec/changes/archive/2026-11-29-csv-export/) | [`results-export`](openspec/specs/results-export/spec.md) |
 
 **搶答模式與計分**
 
@@ -72,7 +73,7 @@ NCU SE6005 2026 軟體工程期末專題。老師匯入填空式學習單（Guid
 | 老師身分保護 | 老師頁只能在本機開，公開網址打老師端點一律拒絕；金鑰載入後自網址列移除（只存本分頁）；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/) | [`activity-lifecycle`](openspec/specs/activity-lifecycle/spec.md) |
 | 啟動即用 | `start.cmd` 缺 uv／Node.js 時詢問以 winget 代裝；自動開老師頁；「開始前的設定」清單；Google 設定精靈（免手編 `.env`、免重啟） | [`easy-setup`](openspec/changes/archive/2026-11-26-easy-setup/) | [`local-launch`](openspec/specs/local-launch/spec.md)、[`google-account`](openspec/specs/google-account/spec.md) |
 
-CSV 匯出（X-02）：已實作，但目前只合入 `main`（[PR #47](https://github.com/yue083139/software_fin-openspec/pull/47)），**尚未同步回 `dev`**，所以本分支看不到它的變更卡與按鈕；同步後補進上表。公平順位（X-03）尚未實作。見 [`docs/parity.md`](docs/parity.md) §4。
+尚未實作：公平順位（X-03）。見 [`docs/parity.md`](docs/parity.md) §4。
 
 ## Demo 影片與影片沒展示到的部分
 
@@ -80,7 +81,7 @@ Demo 影片：[2026 軟體工程 期末專題 Vibe Coding 課堂搶答系統－1
 
 影片展示的是**經典搶答**一輪：開場說明老師金鑰（沒有金鑰的學生改網址也拿不到老師權限）→ 逐一切換三種模式並口頭說明 → 手機掃 QR code → Google 帳號登入、從 Google 試算表匯入 → 組數設 50 → 學生選組加入、老師「釋放」裝置 → 第 1 組（電腦）與第 2 組（手機）作答，老師表即時出現答案與順位、右上角跳出搶答快訊 → 結束搶答、領獎台 → 第 1 題第 1 順位按「答錯」、改由第 2 順位得分並按「答對」→ 匯出到 Google 試算表並**打開副本**看到答案寫入 → 口頭帶過下載 xlsx 與 CSV → 重置活動。
 
-和 SpecKit 版影片的分工：SpecKit 版有示範**雙倍分數**與「開始前的設定」清單，但沒打開匯出後的副本；本片有**打開匯出副本**、說明老師金鑰並逐一介紹三種模式，但沒示範雙倍分數。兩片都沒有實際跑只計對錯、時間計分與組隊。
+和 SpecKit 版影片的分工：SpecKit 版有示範**雙倍分數**與「開始前的設定」清單；本片則說明老師金鑰、逐一介紹三種模式，並出現「下載完整結果 CSV」鈕，但沒示範雙倍分數。兩片都有打開匯出後的副本。兩片都沒有實際跑只計對錯、時間計分與組隊。
 
 下列功能與細節本片**沒有展示**或只帶過，請照連結的文件與人工驗證場次確認：
 
@@ -97,7 +98,7 @@ Demo 影片：[2026 軟體工程 期末專題 Vibe Coding 課堂搶答系統－1
 | 作答規則細節 | 每組每題只能送一次、送出後不可改；題組一次送出全部子題；答案 ≤200 字、不可空白；同題同時送出時以伺服器收到的先後為準 | 主規格 [`buzz-answering`](openspec/specs/buzz-answering/spec.md) |
 | 答對／答錯檢查的其他情況 | 全部順位都答錯時該題沒有得主；按錯可「重設本題」；沒檢查的題維持最快者得主；匯出跟著檢查結果 | 本檔「一場活動」第 5 步；[`answer-review`](openspec/changes/archive/2026-11-26-answer-review/) |
 | 老師身分保護的其他層 | 影片只說明金鑰：另外老師頁只能在本機（`127.0.0.1`）開，手機連線的公開網址打老師端點一律拒絕；金鑰載入後自網址列移除；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/)；人工驗證場次 G |
-| CSV 內容 | 影片只口頭提到下載：每題每組一列，含答案、順位、得主、判定與分數（此功能目前只在 `main`，見上方「功能一覽」末段） | [PR #47](https://github.com/yue083139/software_fin-openspec/pull/47) |
+| CSV 內容 | 影片只口頭提到下載：每題每組一列，含答案、順位、得主、判定與分數；未作答組別也留列 | [`csv-export`](openspec/changes/archive/2026-11-29-csv-export/)、主規格 [`results-export`](openspec/specs/results-export/spec.md)；人工驗證場次 L |
 | 領獎台彩帶與快訊細節 | 影片有出現領獎台與快訊但沒說明：領獎台出現時灑一次彩帶；快訊 3 秒、最多疊 4 則 | [`results-podium`](openspec/changes/archive/2026-11-27-results-podium/)、[`live-feed`](openspec/changes/archive/2026-11-27-live-feed/)、[`podium-confetti`](openspec/changes/archive/2026-11-27-podium-confetti/)；人工驗證場次 I–K |
 | 使用限制 | 伺服器重啟即清空活動與 Google 登入（結束後先匯出）；搶答結束前勿改動副本版面；每次重啟手機連線網址都會變 | 本檔「一場活動」末段「限制」 |
 
@@ -232,5 +233,5 @@ make help             # 全部指令
 | 卡 | 狀態 |
 |---|---|
 | 專案建置（治理文件、OpenSpec 初始化、門禁、CI） | 已完成 |
-| 二十一張卡（`app-skeleton`～`team-limit-50`） | 已合入 `dev`，見上方「功能一覽」、`openspec/changes/archive/` 各卡 `verification.md` 與主規格 `openspec/specs/` |
+| 二十二張卡（`app-skeleton`～`csv-export`） | 已合入 `dev`，見上方「功能一覽」、`openspec/changes/archive/` 各卡 `verification.md` 與主規格 `openspec/specs/` |
 | 功能卡 | 見 [`docs/parity.md`](docs/parity.md) §4 |
