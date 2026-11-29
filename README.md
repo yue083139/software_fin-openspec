@@ -70,7 +70,7 @@ NCU SE6005 2026 軟體工程期末專題。老師匯入填空式學習單（Guid
 | 功能 | 說明 | 變更卡 | 主規格 |
 |---|---|---|---|
 | 手機掃 QR code | 老師頁一鍵「開啟手機連線」（Cloudflare 快速通道），QR code 換成公開網址，手機用 4G 也能連 | [`student-qr`](openspec/changes/archive/2026-11-26-student-qr/)、[`easy-setup`](openspec/changes/archive/2026-11-26-easy-setup/) | [`remote-access`](openspec/specs/remote-access/spec.md) |
-| 老師身分保護 | 老師頁只能在本機開，公開網址打老師端點一律拒絕；金鑰載入後自網址列移除（只存本分頁）；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/) | [`activity-lifecycle`](openspec/specs/activity-lifecycle/spec.md) |
+| 老師身分保護 | 老師頁只能在本機開，公開網址打老師端點一律拒絕；金鑰載入後自網址列移除（只存本分頁）；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`student-qr`](openspec/changes/archive/2026-11-26-student-qr/)、[`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/) | [`activity-lifecycle`](openspec/specs/activity-lifecycle/spec.md)、[`remote-access`](openspec/specs/remote-access/spec.md) |
 | 啟動即用 | `start.cmd` 缺 uv／Node.js 時詢問以 winget 代裝；自動開老師頁；「開始前的設定」清單；Google 設定精靈（免手編 `.env`、免重啟） | [`easy-setup`](openspec/changes/archive/2026-11-26-easy-setup/) | [`local-launch`](openspec/specs/local-launch/spec.md)、[`google-account`](openspec/specs/google-account/spec.md) |
 
 尚未實作：公平順位（X-03）。見 [`docs/parity.md`](docs/parity.md) §4。
@@ -97,7 +97,7 @@ Demo 影片：[2026 軟體工程 期末專題 Vibe Coding 課堂搶答系統－1
 | 作答隔離 | 影片沒特別說明：搶答結束前學生畫面看不到別組的答案或是否已送出，結束後才揭曉 | 「專案特色」第 2 點；主規格 [`results-view`](openspec/specs/results-view/spec.md)；人工驗證場次 A |
 | 作答規則細節 | 每組每題只能送一次、送出後不可改；題組一次送出全部子題；答案 ≤200 字、不可空白；同題同時送出時以伺服器收到的先後為準 | 主規格 [`buzz-answering`](openspec/specs/buzz-answering/spec.md) |
 | 答對／答錯檢查的其他情況 | 全部順位都答錯時該題沒有得主；按錯可「重設本題」；沒檢查的題維持最快者得主；匯出跟著檢查結果 | 本檔「一場活動」第 5 步；[`answer-review`](openspec/changes/archive/2026-11-26-answer-review/) |
-| 老師身分保護的其他層 | 影片只說明金鑰：另外老師頁只能在本機（`127.0.0.1`）開，手機連線的公開網址打老師端點一律拒絕；金鑰載入後自網址列移除；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/)；人工驗證場次 G |
+| 老師身分保護的其他層 | 影片只說明金鑰：另外老師頁只能在本機（`127.0.0.1`）開，手機連線的公開網址打老師端點一律拒絕；金鑰載入後自網址列移除；金鑰錯誤時顯示「老師金鑰錯誤」與重開方式 | [`student-qr`](openspec/changes/archive/2026-11-26-student-qr/)、[`teacher-key-hidden`](openspec/changes/archive/2026-11-26-teacher-key-hidden/)、[`teacher-key-error`](openspec/changes/archive/2026-11-26-teacher-key-error/)；人工驗證場次 F、G |
 | CSV 內容 | 影片只口頭提到下載：每題每組一列，含答案、順位、得主、判定與分數；未作答組別也留列 | [`csv-export`](openspec/changes/archive/2026-11-29-csv-export/)、主規格 [`results-export`](openspec/specs/results-export/spec.md)；人工驗證場次 L |
 | 領獎台彩帶與快訊細節 | 影片有出現領獎台與快訊但沒說明：領獎台出現時灑一次彩帶；快訊 3 秒、最多疊 4 則 | [`results-podium`](openspec/changes/archive/2026-11-27-results-podium/)、[`live-feed`](openspec/changes/archive/2026-11-27-live-feed/)、[`podium-confetti`](openspec/changes/archive/2026-11-27-podium-confetti/)；人工驗證場次 I–K |
 | 使用限制 | 伺服器重啟即清空活動與 Google 登入（結束後先匯出）；搶答結束前勿改動副本版面；每次重啟手機連線網址都會變 | 本檔「一場活動」末段「限制」 |
